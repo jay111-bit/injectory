@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- (c) 2026 JAY. All rights reserved. Copying or reusing this site is not allowed. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guides</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How XSS, SQL injection and open redirects work, and how to fix them.">
+<meta name="author" content="JAY">
+<meta name="referrer" content="same-origin">
+<meta name="copyright" content="© 2026 JAY. All rights reserved.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types injectory">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23111'/%3E%3Cpath d='M9 7l-4 5 4 5M15 7l4 5-4 5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="js/8c360f327a6a.js"></script>
+<link rel="stylesheet" href="css/2bb46a87bb6b.css">
+<script defer src="js/de9ea1c1c814.js"></script>
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" class="sr" aria-hidden="true"><symbol id="i-copy" viewBox="0 0 20 20"><rect x="7" y="7" width="9.5" height="9.5" rx="2.4"/><path d="M4.6 13H4a1.6 1.6 0 0 1-1.6-1.6V5A2.6 2.6 0 0 1 5 2.400h6.400A1.600 1.600 0 0 1 13 4v.6"/></symbol><symbol id="i-save" viewBox="0 0 20 20"><path d="M5.200 3h9.600c.7 0 1.200.5 1.200 1.200V17l-6-4.200L4 17V4.200C4 3.500 4.500 3 5.200 3Z"/></symbol><symbol id="i-x" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol><symbol id="i-trash" viewBox="0 0 20 20"><path d="M3.500 5.500h13M8 5.500V3.500h4v2M5 5.500l.8 11h8.400l.8-11"/></symbol><symbol id="i-search" viewBox="0 0 20 20"><circle cx="8.700" cy="8.700" r="5.700"/><path d="m13 13 4.300 4.300"/></symbol><symbol id="i-random" viewBox="0 0 20 20"><path d="M2.500 6h3l7 8h4.500M2.500 14h3l2-2.300M10.500 8.300l2-2.300H17M15 4l2.200 2L15 8M15 12l2.200 2-2.200 2"/></symbol><symbol id="i-filter" viewBox="0 0 20 20"><path d="M3 5.500h14M5.500 10h9M8 14.500h4"/></symbol><symbol id="i-prev" viewBox="0 0 20 20"><path d="M12.500 4 6.500 10l6 6"/></symbol><symbol id="i-next" viewBox="0 0 20 20"><path d="m7.500 4 6 6-6 6"/></symbol><symbol id="i-pause" viewBox="0 0 20 20"><path d="M7 4.500v11M13 4.500v11"/></symbol><symbol id="i-play" viewBox="0 0 20 20"><path d="M6.500 4v12l9-6z"/></symbol><symbol id="i-link" viewBox="0 0 20 20"><path d="M8.300 11.700a3.300 3.300 0 0 0 4.700 0l2.700-2.700A3.300 3.300 0 0 0 11 4.300l-1 1M11.700 8.300a3.300 3.300 0 0 0-4.700 0L4.300 11A3.300 3.300 0 0 0 9 15.700l1-1"/></symbol></svg>
+<header class="nav"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 12l5 7M16 5l5 7-5 7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>Injectory</a>
+<nav class="links" id="links" aria-label="Main"><a href="payloads.html">Payloads</a><a href="experts.html">Expert Suggested</a><a href="generator.html">Generator</a><a href="csp.html">CSP evaluator</a><a href="viewer.html">Live viewer</a><a href="encoder.html">Encoder</a><a href="docs.html" aria-current="page">Guides</a><a href="feedback.html">Feedback</a></nav>
+<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+</div></header>
+<main id="main">
+<section class="top on-dark" data-fx="guides"><canvas aria-hidden="true"></canvas><div class="wrap head"><h1>Guides</h1><p class="lead">How each bug works, how to test for it and how to fix it.</p></div></section>
+<div class="wrap doc"><nav class="toc" aria-label="On this page"><a href="#xss">Cross site scripting</a><a href="#sql">SQL injection</a><a href="#redirect">Open redirects</a><a href="#filters">Getting past filters</a><a href="#report">Proving impact</a><a href="#fix">Fixing all three</a><a href="#tests">How these were tested</a></nav><article>
+<section id="xss"><h2>Cross site scripting</h2><p>XSS happens when text from a user is placed in a page and the browser reads part of it as code. What you send depends on where the text lands, so find that first.</p>
+<ol><li>Send a harmless marker such as <code>inj7x</code> and find it in the page source and in the live DOM.</li><li>Send <code>inj7x'"&lt;&gt;</code> and see which characters come back unchanged.</li><li>Pick a payload for that context.</li></ol>
+<div class="table"><table><thead><tr><th scope="col">Lands in</th><th scope="col">What you need</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><td>Page body</td><td><code>&lt;</code></td><td><code>&lt;svg onload=alert(1)&gt;</code></td></tr><tr><td>Quoted attribute</td><td>The same quote</td><td><code>" autofocus onfocus=alert(1) x="</code></td></tr><tr><td>JavaScript string</td><td>The quote, or <code>&lt;/script&gt;</code></td><td><code>'-alert(1)-'</code></td></tr><tr><td>Link address</td><td>Control of the scheme</td><td><code>javascript:alert(1)</code></td></tr></tbody></table></div>
+<h3>DOM based XSS</h3><p>Here the server never sees the payload. Look for page script that reads the address, <code>postMessage</code> data or storage and passes it to <code>innerHTML</code>, <code>eval</code> or <code>location</code>. A script element added through <code>innerHTML</code> does not run, so use an event handler.</p></section>
+<section id="sql"><h2>SQL injection</h2><p>SQL injection happens when input is joined into a query as text. Start by showing that input changes the query, without changing any data.</p>
+<ol><li>Compare the response to <code>'</code> and <code>''</code>. An error for one and not the other is a strong sign.</li><li>Compare a true and a false condition: <code>x' AND 1=1--</code> and <code>x' AND 1=2--</code>.</li><li>If nothing visible changes, use a delay and repeat it several times to rule out a slow server.</li><li>Identify the database, then choose UNION, error or blind reading.</li></ol>
+<h3>Comments and delays</h3><div class="table"><table><thead><tr><th scope="col">Database</th><th scope="col">Comment</th><th scope="col">Delay</th></tr></thead><tbody><tr><td>MySQL</td><td><code>-- </code> with a space, or <code>#</code></td><td><code>SLEEP(5)</code></td></tr><tr><td>PostgreSQL</td><td><code>--</code></td><td><code>pg_sleep(5)</code></td></tr><tr><td>SQL Server</td><td><code>--</code></td><td><code>WAITFOR DELAY '0:0:5'</code></td></tr><tr><td>Oracle</td><td><code>--</code></td><td><code>DBMS_PIPE.RECEIVE_MESSAGE('a',5)</code></td></tr><tr><td>SQLite</td><td><code>--</code></td><td>None, use a heavy <code>RANDOMBLOB</code></td></tr></tbody></table></div>
+<p>Be careful with <code>OR 1=1</code>. If the same input also reaches an UPDATE or DELETE, it can match every row. Prefer <code>AND</code> conditions on live systems.</p></section>
+<section id="redirect"><h2>Open redirects</h2><p>An open redirect lets a link on a trusted site send people somewhere else. The check and the browser often read the same address differently, and that gap is the bug.</p>
+<ul><li><code>//attacker.example</code> starts with a slash, but it is a full address with a new host.</li><li>Browsers treat <code>\</code> as <code>/</code>, so <code>/\attacker.example</code> also leaves the site.</li><li>Browsers remove tabs and line breaks, so <code>/%09/attacker.example</code> becomes <code>//attacker.example</code> once it is decoded.</li><li>Everything before <code>@</code> is a user name, so <code>https://trusted.example@attacker.example</code> goes to the second host.</li></ul>
+<p>One common mistake: <code>https:attacker.example</code> does not leave a site that already uses https. Browsers read it as a relative path. <code>http:attacker.example</code> does leave it.</p>
+<p>On its own this is often rated low. It matters more when the redirect carries a login code or token, or when a script redirect accepts <code>javascript:</code> and becomes XSS.</p></section>
+<section id="filters"><h2>Getting past filters</h2><p>Work out the rule before trying payloads. Remove parts of a blocked request until it passes, then you know what triggered it.</p>
+<ul><li><strong>Blocked characters.</strong> Without parentheses use <code>alert`1`</code>. Without spaces use <code>&lt;svg/onload=alert(1)&gt;</code> or <code>/**/</code> in SQL.</li><li><strong>Blocked words.</strong> Try another handler, another function or mixed case. SQL keywords and HTML tags ignore case, JavaScript does not.</li><li><strong>Words removed once.</strong> Nest them, so removing the inner one leaves the outer one.</li><li><strong>Decoding order.</strong> If the check runs before a decode, encode the payload once more.</li></ul><p>The <a href="generator.html">generator</a> applies these rules for you.</p></section>
+<section id="report"><h2>Proving impact</h2><p>A payload that runs is the start of a report. Show what someone could do with it, using accounts that belong to you.</p>
+<ul><li>Use <code>alert(document.domain)</code> in place of <code>alert(1)</code>, so it is clear which site the script runs on.</li><li>For SQL injection, reading the version or current user is usually enough. Do not read other people's data.</li><li>For redirects, give the exact link, the clicks needed and where the browser ends up.</li><li>Stay inside the program's scope and rate limits.</li></ul></section>
+<section id="fix"><h2>Fixing all three</h2><h3>XSS</h3><p>Encode output for the place it lands, and let the framework do it. Sanitise only when users must be able to send HTML. Add a CSP with nonces as a second layer.</p><pre><code>element.textContent = name          // safe
+element.innerHTML = name            // unsafe
+element.innerHTML = DOMPurify.sanitize(html)</code></pre>
+<h3>SQL injection</h3><p>Use parameters for every value. Names of tables and columns cannot be parameters, so choose them from a fixed list. Give the database account only the rights it needs.</p><pre><code>db.query('SELECT * FROM users WHERE name = $1', [name])
+
+const sort = { name: 'name', date: 'created_at' }[input] ?? 'name'</code></pre>
+<h3>Open redirects</h3><p>Parse the address with the same rules a browser uses, compare the origin exactly, then redirect to the full parsed address. Do not redirect to only its path, because a path can itself start with <code>//</code>.</p><pre><code>function safe(next) {
+  try {
+    const url = new URL(next, 'https://trusted.example')
+    if (url.origin === 'https://trusted.example') return url.href
+  } catch {}
+  return 'https://trusted.example/'
+}</code></pre></section>
+<section id="tests"><h2>How these were tested</h2><p>XSS payloads were loaded one at a time in Chrome, inside the kind of markup they target. A payload passed when it called <code>alert</code>, <code>confirm</code>, <code>prompt</code> or <code>print</code>. If nothing happened, common interactions were simulated and it was checked again.</p>
+<p>SQL payloads were placed in a matching query and run on SQLite and PostgreSQL 17. Delays were shortened. A pass means the database accepted the query, or for error based ones, returned the intended error. MySQL, SQL Server and Oracle were not available, so their payloads are marked as not run.</p>
+<p>Redirect payloads were read by a standard URL parser with an allowed host as the base. A pass means the result pointed to a different host, or to a script URL.</p>
+<p>Expert Suggested payloads went through the same tests. The XSS ones were tried in the page body first, then in up to eight other places. Hosts in the original lists were replaced with yours, and statements that change data were left out.</p>
+<p>A pass means the payload works in that setting. It does not mean a given site is vulnerable or that a given filter will let it through.</p></section>
+</article></div>
+</main>
+<footer class="foot"><div class="wrap">
+<nav aria-label="Footer"><a href="payloads.html">Payloads</a><a href="experts.html">Expert Suggested</a><a href="generator.html">Generator</a><a href="csp.html">CSP evaluator</a><a href="viewer.html">Live viewer</a><a href="encoder.html">Encoder</a><a href="docs.html">Guides</a><a href="feedback.html">Feedback</a></nav>
+<p>For testing systems you own or have written permission to test. Saved items and settings stay in this browser.</p>
+<p class="by">Created by <strong>JAY</strong>, security researcher and ethical hacker</p>
+<p>© 2026 JAY. All rights reserved. Copying this site or its code is not allowed. Payload lists belong to <a href="data/LICENSES.txt">their authors</a>.</p>
+<button class="switch" type="button" data-motion>Turn motion off</button>
+<p class="caution">⚠️ For educational and ethical security testing only. Use responsibly.</p>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>

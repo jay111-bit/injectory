@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- (c) 2026 JAY. All rights reserved. Copying or reusing this site is not allowed. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payloads</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Search and filter XSS, SQL injection and open redirect payloads.">
+<meta name="author" content="JAY">
+<meta name="referrer" content="same-origin">
+<meta name="copyright" content="© 2026 JAY. All rights reserved.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'inline-speculation-rules'; style-src 'self'; font-src 'self'; img-src 'self' data: https://avatars.githubusercontent.com; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'; require-trusted-types-for 'script'; trusted-types injectory">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23111'/%3E%3Cpath d='M9 7l-4 5 4 5M15 7l4 5-4 5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script src="js/8c360f327a6a.js"></script>
+<link rel="stylesheet" href="css/2bb46a87bb6b.css">
+<script defer src="data/people.js"></script>
+<script defer src="js/30e6b4367a5f.js"></script>
+<script type="speculationrules">{"prerender":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" class="sr" aria-hidden="true"><symbol id="i-copy" viewBox="0 0 20 20"><rect x="7" y="7" width="9.5" height="9.5" rx="2.4"/><path d="M4.6 13H4a1.6 1.6 0 0 1-1.6-1.6V5A2.6 2.6 0 0 1 5 2.400h6.400A1.600 1.600 0 0 1 13 4v.6"/></symbol><symbol id="i-save" viewBox="0 0 20 20"><path d="M5.200 3h9.600c.7 0 1.200.5 1.200 1.200V17l-6-4.200L4 17V4.200C4 3.500 4.500 3 5.200 3Z"/></symbol><symbol id="i-x" viewBox="0 0 20 20"><path d="m5 5 10 10M15 5 5 15"/></symbol><symbol id="i-trash" viewBox="0 0 20 20"><path d="M3.500 5.500h13M8 5.500V3.500h4v2M5 5.500l.8 11h8.400l.8-11"/></symbol><symbol id="i-search" viewBox="0 0 20 20"><circle cx="8.700" cy="8.700" r="5.700"/><path d="m13 13 4.300 4.300"/></symbol><symbol id="i-random" viewBox="0 0 20 20"><path d="M2.500 6h3l7 8h4.500M2.500 14h3l2-2.300M10.500 8.300l2-2.300H17M15 4l2.200 2L15 8M15 12l2.200 2-2.200 2"/></symbol><symbol id="i-filter" viewBox="0 0 20 20"><path d="M3 5.500h14M5.500 10h9M8 14.500h4"/></symbol><symbol id="i-prev" viewBox="0 0 20 20"><path d="M12.500 4 6.500 10l6 6"/></symbol><symbol id="i-next" viewBox="0 0 20 20"><path d="m7.500 4 6 6-6 6"/></symbol><symbol id="i-pause" viewBox="0 0 20 20"><path d="M7 4.500v11M13 4.500v11"/></symbol><symbol id="i-play" viewBox="0 0 20 20"><path d="M6.500 4v12l9-6z"/></symbol><symbol id="i-link" viewBox="0 0 20 20"><path d="M8.300 11.700a3.300 3.300 0 0 0 4.700 0l2.700-2.700A3.300 3.300 0 0 0 11 4.300l-1 1M11.700 8.300a3.300 3.300 0 0 0-4.700 0L4.300 11A3.300 3.300 0 0 0 9 15.700l1-1"/></symbol></svg>
+<header class="nav"><div class="wrap">
+<a class="brand" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 12l5 7M16 5l5 7-5 7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>Injectory</a>
+<nav class="links" id="links" aria-label="Main"><a href="payloads.html" aria-current="page">Payloads</a><a href="experts.html">Expert Suggested</a><a href="generator.html">Generator</a><a href="csp.html">CSP evaluator</a><a href="viewer.html">Live viewer</a><a href="encoder.html">Encoder</a><a href="docs.html">Guides</a><a href="feedback.html">Feedback</a></nav>
+<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+</div></header>
+<main id="main">
+<section class="top on-dark" data-fx="payloads"><canvas aria-hidden="true"></canvas><div class="wrap head"><h1>Payloads</h1><p class="lead">Select one to see its details and encoded forms.</p>
+<div class="line"><div class="seg" id="sets" role="group" aria-label="Collection"><button type="button" data-v="xss">XSS</button><button type="button" data-v="sql">SQL<span class="wide-t"> injection</span></button><button type="button" data-v="redirect">Open redirect</button><button type="button" data-v="saved">Saved <span id="saved-n"></span></button></div></div></div></section>
+<div class="bar"><div class="wrap">
+<div class="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><label class="sr" for="q">Search payloads</label><input class="field" id="q" type="search" placeholder="Search" autocomplete="off" autocapitalize="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div>
+<button class="btn soft filter-btn" id="filters" type="button" aria-expanded="false" aria-controls="side"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg><span class="t">Filters</span><span id="fn"></span></button>
+<button class="btn soft" id="random" type="button" aria-label="Random payload"><svg class="ic" aria-hidden="true"><use href="#i-random"/></svg><span class="t">Random</span></button>
+<button class="btn soft" id="target" type="button" aria-expanded="false" aria-controls="aim"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><span class="t">Test link</span></button>
+</div></div>
+<div class="wrap" id="aim" hidden><div class="aim"><div><label class="lab" for="t-url">Address to test</label><input class="field mono" id="t-url" type="text" inputmode="url" aria-describedby="t-note" placeholder="Paste an address, like site.example/search?q=test" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div><label class="lab" for="t-enc">Encoding</label><select class="field" id="t-enc"><option value="url">URL encoded</option><option value="twice">Encoded twice</option><option value="raw">None</option></select></div><p class="small t-wide" id="t-note" role="status"></p><div class="t-wide t-res"><span class="lab" id="t-lab"></span><code id="t-out"></code></div><div class="btns t-wide"><button class="btn" id="t-copy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copy link</button><button class="btn soft" id="t-open" type="button"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>Open link</button><button class="btn soft" id="t-off" type="button">Turn off</button></div></div></div>
+<div class="wrap browse"><aside class="side" id="side" aria-label="Filters"></aside>
+<section aria-label="Results">
+<div class="hosts" id="hosts" hidden><div><label class="lab" for="h-host">Your host</label><input class="field" id="h-host" placeholder="attacker.example" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div><label class="lab" for="h-trust">Allowed host</label><input class="field" id="h-trust" placeholder="trusted.example" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
+<form class="hosts" id="own" hidden><div><label class="lab" for="own-p">Add your own payload</label><textarea class="field" id="own-p" rows="3" spellcheck="false"></textarea></div><div class="stack"><div><label class="lab" for="own-d">What it does</label><input class="field" id="own-d" autocomplete="off"></div><div><label class="lab" for="own-k">Type</label><select class="field" id="own-k"><option value="xss">XSS</option><option value="sql">SQL injection</option><option value="redirect">Open redirect</option></select></div><button class="btn" type="submit">Add payload</button></div></form>
+<div class="line"><span class="n" id="n" role="status"></span><button class="chip" id="clear" type="button" hidden>Clear filters</button><button class="chip" id="hosts-btn" type="button">Set hosts</button><label class="sr" for="sort">Sort</label><select class="field" id="sort"><option value="default">Library order</option><option value="tested">Tested first</option><option value="short">Shortest first</option><option value="long">Longest first</option><option value="az">A to Z</option></select></div>
+<ul class="rows" id="rows"></ul>
+<div class="more" id="more"><button class="btn soft" type="button" id="more-n"></button></div>
+<div class="empty" id="empty" hidden><h3></h3><p class="lead"></p></div>
+</section></div>
+<dialog id="detail" aria-labelledby="dt"></dialog>
+</main>
+<footer class="foot"><div class="wrap">
+<nav aria-label="Footer"><a href="payloads.html">Payloads</a><a href="experts.html">Expert Suggested</a><a href="generator.html">Generator</a><a href="csp.html">CSP evaluator</a><a href="viewer.html">Live viewer</a><a href="encoder.html">Encoder</a><a href="docs.html">Guides</a><a href="feedback.html">Feedback</a></nav>
+<p>For testing systems you own or have written permission to test. Saved items and settings stay in this browser.</p>
+<p class="by">Created by <strong>JAY</strong>, security researcher and ethical hacker</p>
+<p>© 2026 JAY. All rights reserved. Copying this site or its code is not allowed. Payload lists belong to <a href="data/LICENSES.txt">their authors</a>.</p>
+<button class="switch" type="button" data-motion>Turn motion off</button>
+<p class="caution">⚠️ For educational and ethical security testing only. Use responsibly.</p>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>
