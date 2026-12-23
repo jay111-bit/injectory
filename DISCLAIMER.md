@@ -106,7 +106,7 @@ If you are the author of a list and want it changed or removed, write to injecto
 - What you save, and your settings, stay in your own browser. JAY cannot see them.
 - GitHub hosts the site and can record technical data such as your IP address. See the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 - Some pages load profile photos from GitHub.
-- If you send feedback, JAY receives your email address and what you wrote.
+- If you send feedback, JAY receives your email address and what you wrote. Your browser and window size are added only if you leave that box ticked.
 - A test link that you open is sent to the address you entered, by your own browser.
 
 ## 11. Copyright
